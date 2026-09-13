@@ -116,15 +116,29 @@ export default function ProjectDetail() {
                 className="flex transition-transform duration-500 ease-in-out"
                 style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
               >
-                {images.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${title} - ${index + 1}`}
-                    className="w-full h-full object-cover flex-shrink-0"
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
-                ))}
+                {images.map((image, index) => {
+                  const isVideo = typeof image === 'string' && /\.(mov|mp4|webm|ogg)$/i.test(image);
+                  return isVideo ? (
+                    <video
+                      key={index}
+                      src={image}
+                      alt={`${title} - ${index + 1}`}
+                      className="w-full h-full object-cover flex-shrink-0"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                    />
+                  ) : (
+                    <img
+                      key={index}
+                      src={image}
+                      alt={`${title} - ${index + 1}`}
+                      className="w-full h-full object-cover flex-shrink-0"
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  );
+                })}
               </div>
             </div>
 

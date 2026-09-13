@@ -77,7 +77,7 @@ export function ProjectCard({
             {!isLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
             
             {/* Blurred background layer for images that don't fill container - Disable on Mobile for performance */}
-            {!isMobile && (
+            {!isMobile && !isVideo && (
               <div 
                 className="absolute inset-0 w-full h-full"
                 style={{
@@ -97,6 +97,7 @@ export function ProjectCard({
               <motion.video 
                 key={currentImage} 
                 src={currentImage} 
+                poster={currentImage}
                 className={cn(
                   'absolute inset-0 w-full h-full object-cover z-10',
                   isLoaded ? 'opacity-100' : 'opacity-0'
