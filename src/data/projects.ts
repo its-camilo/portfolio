@@ -22,6 +22,7 @@ import moodpress2 from '@/assets/moodpress-2.png';
 import moodpress3 from '@/assets/moodpress-3.png';
 import spaceShooterProImg from '@/assets/space-shooter-pro.png';
 import handappDemo from '@/assets/handapp-demo.mov';
+import handappPoster from '@/assets/handapp-demo-poster.jpg';
 import anylogicPleMcpImg from '@/assets/anylogicple-mcp.png';
 import silentRelic0 from '@/assets/silent-relic-0.jpg';
 import theGreatFleeceImg from '@/assets/the-great-fleece.png';
@@ -300,6 +301,7 @@ export const projects: Project[] = [
     technologies: ['Python', 'MediaPipe', 'OpenCV', 'Quartz', 'pyautogui'],
     repoUrl: 'https://github.com/its-camilo/handapp',
     coverImage: handappDemo,
+    posterImage: handappPoster,
     slug: 'handapp',
     aspectRatio: 'landscape'
   },

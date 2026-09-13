@@ -38,6 +38,7 @@ export interface Project {
   client?: string;
   camera?: string;
   images?: ProjectImage[];
+  posterImage?: string;
 }
 
 export interface DeveloperInfo {

@@ -37,6 +37,12 @@ export function ProjectCard({
   const currentImage = hasHoverImages && isHovered ? project.hoverImages![currentImageIndex] : project.coverImage;
   const isVideo = typeof currentImage === 'string' && /\.(mov|mp4|webm|ogg)$/i.test(currentImage);
 
+  useEffect(() => {
+    setIsLoaded(false);
+  }, [currentImage]);
+
+  const handleMediaReady = () => setIsLoaded(true);
+
   // Carousel effect on hover for projects with hoverImages
   useEffect(() => {
     if (isHovered && hasHoverImages) {
@@ -97,10 +103,10 @@ export function ProjectCard({
               <motion.video 
                 key={currentImage} 
                 src={currentImage} 
-                poster={currentImage}
+                poster={project.posterImage}
                 className={cn(
                   'absolute inset-0 w-full h-full object-cover z-10',
-                  isLoaded ? 'opacity-100' : 'opacity-0'
+                  'opacity-100'
                 )} 
                 initial={hasHoverImages && isHovered ? { opacity: 0 } : false} 
                 animate={{
@@ -115,7 +121,10 @@ export function ProjectCard({
                 loop
                 muted
                 playsInline
-                onLoad={() => setIsLoaded(true)} 
+                preload="auto"
+                onLoadedData={handleMediaReady}
+                onCanPlay={handleMediaReady}
+                onError={handleMediaReady}
               />
             ) : (
               <motion.img 
