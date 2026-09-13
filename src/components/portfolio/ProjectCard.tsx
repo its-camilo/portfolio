@@ -35,6 +35,7 @@ export function ProjectCard({
   };
   const hasHoverImages = project.hoverImages && project.hoverImages.length > 1;
   const currentImage = hasHoverImages && isHovered ? project.hoverImages![currentImageIndex] : project.coverImage;
+  const isVideo = typeof currentImage === 'string' && /\.(mov|mp4|webm|ogg)$/i.test(currentImage);
 
   // Carousel effect on hover for projects with hoverImages
   useEffect(() => {
@@ -66,52 +67,77 @@ export function ProjectCard({
     delay: index * 0.1
   }} className="group">
       <Link to={`/project/${project.slug}`} className="block relative overflow-hidden rounded-2xl bg-card shadow-md hover:shadow-xl transition-all duration-500" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-        {/* Image Container */}
-        <motion.div className={cn('relative overflow-hidden', aspectRatioClasses[ratio])} whileHover={{
-        scale: 1.02
-      }} transition={{
-        duration: 0.4
-      }}>
-          {/* Loading placeholder */}
-          {!isLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
-          
-          {/* Blurred background layer for images that don't fill container - Disable on Mobile for performance */}
-          {!isMobile && (
-            <div 
-              className="absolute inset-0 w-full h-full"
-              style={{
-                backgroundImage: `url(${currentImage})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                filter: 'blur(20px) brightness(0.7)',
-                transform: 'scale(1.1)',
-              }}
-            />
-          )}
+{/* Image Container */}
+          <motion.div className={cn('relative overflow-hidden', aspectRatioClasses[ratio])} whileHover={{
+          scale: 1.02
+        }} transition={{
+          duration: 0.4
+        }}>
+            {/* Loading placeholder */}
+            {!isLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
+            
+            {/* Blurred background layer for images that don't fill container - Disable on Mobile for performance */}
+            {!isMobile && (
+              <div 
+                className="absolute inset-0 w-full h-full"
+                style={{
+                  backgroundImage: `url(${currentImage})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  filter: 'blur(20px) brightness(0.7)',
+                  transform: 'scale(1.1)',
+                }}
+              />
+            )}
 
-          {/* Fallback solid background for mobile */}
-          {isMobile && <div className="absolute inset-0 bg-muted/20" />}
-          
-          <motion.img 
-            key={currentImage} 
-            src={currentImage} 
-            alt={project.title} 
-            className={cn(
-              'absolute inset-0 w-full h-full object-contain z-10',
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            )} 
-            initial={hasHoverImages && isHovered ? { opacity: 0 } : false} 
-            animate={{
-              opacity: isLoaded ? 1 : 0,
-              scale: isHovered ? 1.05 : 1
-            }} 
-            transition={{
-              duration: 0.6,
-              ease: "easeOut"
-            }} 
-            loading={index < 6 ? 'eager' : 'lazy'} 
-            onLoad={() => setIsLoaded(true)} 
-          />
+            {/* Fallback solid background for mobile */}
+            {isMobile && <div className="absolute inset-0 bg-muted/20" />}
+            
+            {isVideo ? (
+              <motion.video 
+                key={currentImage} 
+                src={currentImage} 
+                className={cn(
+                  'absolute inset-0 w-full h-full object-cover z-10',
+                  isLoaded ? 'opacity-100' : 'opacity-0'
+                )} 
+                initial={hasHoverImages && isHovered ? { opacity: 0 } : false} 
+                animate={{
+                  opacity: isLoaded ? 1 : 0,
+                  scale: isHovered ? 1.05 : 1
+                }} 
+                transition={{
+                  duration: 0.6,
+                  ease: "easeOut"
+                }} 
+                autoPlay
+                loop
+                muted
+                playsInline
+                onLoad={() => setIsLoaded(true)} 
+              />
+            ) : (
+              <motion.img 
+                key={currentImage} 
+                src={currentImage} 
+                alt={project.title} 
+                className={cn(
+                  'absolute inset-0 w-full h-full object-contain z-10',
+                  isLoaded ? 'opacity-100' : 'opacity-0'
+                )} 
+                initial={hasHoverImages && isHovered ? { opacity: 0 } : false} 
+                animate={{
+                  opacity: isLoaded ? 1 : 0,
+                  scale: isHovered ? 1.05 : 1
+                }} 
+                transition={{
+                  duration: 0.6,
+                  ease: "easeOut"
+                }} 
+                loading={index < 6 ? 'eager' : 'lazy'} 
+                onLoad={() => setIsLoaded(true)} 
+              />
+            )}
           
           {/* Category badge - visible by default, hidden on hover */}
           {showCategory && <motion.div className="absolute top-4 left-4 z-10" initial={{
