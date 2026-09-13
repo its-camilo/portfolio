@@ -21,6 +21,7 @@ import moodpress1 from '@/assets/moodpress-1.png';
 import moodpress2 from '@/assets/moodpress-2.png';
 import moodpress3 from '@/assets/moodpress-3.png';
 import spaceShooterProImg from '@/assets/space-shooter-pro.png';
+import handappDemo from '@/assets/handapp-demo.mov';
 import anylogicPleMcpImg from '@/assets/anylogicple-mcp.png';
 import silentRelic0 from '@/assets/silent-relic-0.jpg';
 import theGreatFleeceImg from '@/assets/the-great-fleece.png';
@@ -288,6 +289,19 @@ export const projects: Project[] = [
     coverImage: spaceShooterProImg,
     slug: 'space-shooter-pro',
     aspectRatio: 'portrait'
+  },
+  {
+    id: 'handapp',
+    title: 'HandApp',
+    titleEs: 'HandApp',
+    category: 'apps',
+    description: 'macOS app that lets you control your computer with hand gestures in the air. Scroll by pointing fingers up/down, move the cursor with a pinch gesture, and click by tapping fingertips together. Built with Python, MediaPipe, OpenCV, and Quartz for smooth pixel-perfect scrolling.',
+    descriptionEs: 'App para macOS que permite controlar la computadora con gestos de la mano en el aire. Haz scroll apuntando los dedos arriba/abajo, mueve el cursor con el gesto de pinza y haz clic tocando las yemas de los dedos. Hecho con Python, MediaPipe, OpenCV y Quartz para scroll suave píxel a píxel.',
+    technologies: ['Python', 'MediaPipe', 'OpenCV', 'Quartz', 'pyautogui'],
+    repoUrl: 'https://github.com/its-camilo/handapp',
+    coverImage: handappDemo,
+    slug: 'handapp',
+    aspectRatio: 'landscape'
   },
   {
     id: '8',
