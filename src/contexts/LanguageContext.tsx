@@ -97,6 +97,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Project Detail
     'project.backToProjects': 'Back to Projects',
     'project.viewRepo': 'View Repository',
+    'project.watchDemo': 'Watch Demo',
     'project.fortniteIsland': 'Fortnite Island',
     'AI Development': 'AI Development',
     'VR Development': 'VR Development',
@@ -191,6 +192,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Project Detail
     'project.backToProjects': 'Volver a Proyectos',
     'project.viewRepo': 'Ver Repositorio',
+    'project.watchDemo': 'Ver Video Demo',
     'project.fortniteIsland': 'Isla de Fortnite',
     'AI Development': 'Desarrollo AI',
     'VR Development': 'Desarrollo VR',

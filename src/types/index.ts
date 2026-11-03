@@ -28,6 +28,7 @@ export interface Project {
   itchUrl?: string;
   fortniteUrl?: string;
   metaStoreUrl?: string;
+  videoUrl?: string;
   coverImage: string;
   hoverImages?: string[];
   slug: string;

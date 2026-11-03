@@ -1,6 +1,6 @@
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowLeft } from 'lucide-react';
+import { ExternalLink, Github, ArrowLeft, PlayCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { TechBadge } from '@/components/ui/TechBadge';
@@ -192,6 +192,25 @@ export default function ProjectDetail() {
                 >
                   <ExternalLink className="size-5" />
                   Web
+                </a>
+              )}
+              {project.videoUrl && (
+                <a
+                  href={project.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-light transition-all duration-300 hover:scale-105"
+                  style={{
+                    color: 'rgba(255,255,255,0.95)',
+                    background: 'rgba(60,60,60,0.35)',
+                    backdropFilter: isMobile ? 'blur(10px) saturate(150%)' : 'blur(40px) saturate(180%)',
+                    WebkitBackdropFilter: isMobile ? 'blur(10px) saturate(150%)' : 'blur(40px) saturate(180%)',
+                    boxShadow: '0 0.5px 0 0 rgba(255,255,255,0.15) inset, 0 4px 16px rgba(0,0,0,0.15)',
+                    border: '0.5px solid rgba(255,255,255,0.18)'
+                  }}
+                >
+                  <PlayCircle className="size-5" />
+                  {t('project.watchDemo')}
                 </a>
               )}
               {project.playStoreUrl && (
