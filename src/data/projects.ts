@@ -67,7 +67,23 @@ import galileoLive6 from '@/assets/galileo-live-6.webp';
 
 
 
+// Generic gray placeholder from public/. No real screenshot of the Observatorio exists yet.
+// BASE_URL is needed because vite.config sets base to "/portfolio/".
+const observatorioPlaceholder = `${import.meta.env.BASE_URL}placeholder.svg`;
+
 export const projects: Project[] = [
+  {
+    id: '23',
+    title: 'Observatorio de Empleo FCE',
+    category: 'corporate',
+    description: 'Job market observatory for the Faculty of Economic Sciences (UIFCE) at Universidad Nacional de Colombia. It collects job and internship postings from LinkedIn, Indeed and Computrabajo, plus courses from Coursera, edX and Platzi. It detects the software each posting asks for with an editable catalog, classifies offers by degree program with rules, removes duplicates, and produces a clean dataset for Power BI with rankings per program. Built for students of Business Administration, Public Accounting and Economics, and in production at the UIFCE with 2,853 valid postings and 5,443 courses. I developed it for the UIFCE.',
+    descriptionEs: 'Observatorio del mercado laboral de la Facultad de Ciencias Económicas (UIFCE) de la Universidad Nacional de Colombia. Recopila ofertas de empleo y prácticas de LinkedIn, Indeed y Computrabajo, además de cursos de Coursera, edX y Platzi. Detecta el software que pide cada oferta con un catálogo editable, clasifica las ofertas por carrera con reglas, elimina duplicados y entrega un conjunto de datos limpio para Power BI, con rankings por programa. Pensado para estudiantes de Administración de Empresas, Contaduría Pública y Economía, y en producción en la UIFCE con 2.853 ofertas válidas y 5.443 cursos. Lo desarrollé para la UIFCE.',
+    technologies: ['Python', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'MCP', 'Power BI', 'GitHub Actions', 'Vercel', 'GitHub'],
+    repoUrl: 'https://github.com/its-camilo/observatorio-empleo-fce',
+    coverImage: observatorioPlaceholder,
+    slug: 'observatorio-empleo-fce',
+    aspectRatio: 'landscape'
+  },
   {
     id: '22',
     title: 'Galileo Live',
