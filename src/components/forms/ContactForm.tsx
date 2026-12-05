@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion } from 'framer-motion';
 import { Loader2, CheckCircle2 } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { useLanguage } from '@/contexts/LanguageContext';
 import {
   Form,
@@ -15,7 +16,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
+import StarBorder from '@/components/ui/StarBorder/StarBorder';
 
 // Validation schema
 const contactFormSchema = z.object({
@@ -43,6 +44,7 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
  */
 export function ContactForm() {
   const { t } = useLanguage();
+  const { resolvedTheme } = useTheme();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -182,9 +184,15 @@ export function ContactForm() {
           </div>
         )}
 
-        <Button
+        <StarBorder
+          as="button"
           type="submit"
-          className="w-full py-6 text-base font-light tracking-wide"
+          theme={resolvedTheme === 'light' ? 'light' : 'dark'}
+          color="hsl(211 100% 60%)"
+          backgroundColor="var(--primary)"
+          textColor="var(--primary-foreground)"
+          radius={14}
+          className="w-full !py-6 text-base font-light tracking-wide"
           disabled={isSubmitting}
         >
           {isSubmitting ? (
@@ -195,7 +203,7 @@ export function ContactForm() {
           ) : (
             t('contact.send')
           )}
-        </Button>
+        </StarBorder>
       </form>
     </Form>
   );

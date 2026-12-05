@@ -1,16 +1,45 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Github, Linkedin, ExternalLink, FileText } from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin, FileText, Gamepad2, Link as LinkIcon, Smartphone } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { developerInfo } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import TextType from '@/components/ui/TextType/TextType';
+import StarBorder from '@/components/ui/StarBorder/StarBorder';
+import GlassIcons, { type GlassIconsItem } from '@/components/ui/GlassIcons/GlassIcons';
 import { Separator } from '@/components/ui/separator';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { XIcon, X_PROFILE_URL } from '@/components/social/XIcon';
 
 /**
  * Contact page with social links
  */
 export default function Contact() {
   const { t } = useLanguage();
+  const { resolvedTheme } = useTheme();
+  const glassTheme = resolvedTheme === 'light' ? 'light' : 'dark';
+
+  // Every link that used to be a pill stays in the row, rendered as a glass icon.
+  const socialItems: GlassIconsItem[] = [];
+  if (developerInfo.socialLinks.github) {
+    socialItems.push({ icon: <Github className="size-6" />, label: 'GitHub', href: developerInfo.socialLinks.github, target: '_blank', color: 'blue' });
+  }
+  if (developerInfo.socialLinks.linkedin) {
+    socialItems.push({ icon: <Linkedin className="size-6" />, label: 'LinkedIn', href: developerInfo.socialLinks.linkedin, target: '_blank', color: 'blue' });
+  }
+  socialItems.push({ icon: <XIcon className="size-6" />, label: 'X', href: X_PROFILE_URL, target: '_blank', color: 'blue' });
+  socialItems.push({ icon: <Mail className="size-6" />, label: t('contact.email'), href: `mailto:${developerInfo.email}`, color: 'blue' });
+  if (developerInfo.socialLinks.itchio) {
+    socialItems.push({ icon: <Gamepad2 className="size-6" />, label: 'Itch.io', href: developerInfo.socialLinks.itchio, target: '_blank', color: 'graphite' });
+  }
+  if (developerInfo.socialLinks.linktree) {
+    socialItems.push({ icon: <LinkIcon className="size-6" />, label: 'Linktree', href: developerInfo.socialLinks.linktree, target: '_blank', color: 'graphite' });
+  }
+  if (developerInfo.socialLinks.googlePlay) {
+    socialItems.push({ icon: <Smartphone className="size-6" />, label: 'Google Play', href: developerInfo.socialLinks.googlePlay, target: '_blank', color: 'graphite' });
+  }
+  if (developerInfo.cvUrl) {
+    socialItems.push({ icon: <FileText className="size-6" />, label: t('about.viewCV'), href: developerInfo.cvUrl, target: '_blank', color: 'graphite' });
+  }
 
   return (
     <>
@@ -42,6 +71,25 @@ export default function Contact() {
               <p className="text-lg md:text-xl text-muted-foreground font-light tracking-wide">
                 {t('contact.description')}
               </p>
+              {/* Primary CTA: mailto link, works even if the Formspree form is unavailable */}
+              <div className="pt-6">
+                <StarBorder
+                  as="a"
+                  href={`mailto:${developerInfo.email}`}
+                  theme={glassTheme}
+                  color="hsl(211 100% 60%)"
+                  backgroundColor="transparent"
+                  radius={999}
+                  duration={6}
+                  thickness={2}
+                  className="!p-0 !rounded-full"
+                >
+                  <span className="apple-btn inline-flex items-center gap-2">
+                    <Mail className="size-4" />
+                    {t('contact.emailMe')}
+                  </span>
+                </StarBorder>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -106,77 +154,15 @@ export default function Contact() {
 
                 <Separator />
 
-                {/* Social Links */}
+                {/* Social Links - Glass Icons */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-light tracking-wide">{t('contact.socialLinks')}</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {developerInfo.socialLinks.github && (
-                      <a
-                        href={developerInfo.socialLinks.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <Github className="size-4" />
-                        GitHub
-                      </a>
-                    )}
-                    {developerInfo.socialLinks.linkedin && (
-                      <a
-                        href={developerInfo.socialLinks.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <Linkedin className="size-4" />
-                        LinkedIn
-                      </a>
-                    )}
-                    {developerInfo.socialLinks.itchio && (
-                      <a
-                        href={developerInfo.socialLinks.itchio}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <ExternalLink className="size-4" />
-                        Itch.io
-                      </a>
-                    )}
-                    {developerInfo.socialLinks.linktree && (
-                      <a
-                        href={developerInfo.socialLinks.linktree}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <ExternalLink className="size-4" />
-                        Linktree
-                      </a>
-                    )}
-                    {developerInfo.socialLinks.googlePlay && (
-                      <a
-                        href={developerInfo.socialLinks.googlePlay}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <ExternalLink className="size-4" />
-                        Google Play
-                      </a>
-                    )}
-                    {developerInfo.cvUrl && (
-                      <a
-                        href={developerInfo.cvUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-light backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300"
-                      >
-                        <FileText className="size-4" />
-                        {t('about.viewCV')}
-                      </a>
-                    )}
-                  </div>
+                  <GlassIcons
+                    items={socialItems}
+                    labels="always"
+                    theme={glassTheme}
+                    gap={16}
+                  />
                 </div>
               </motion.div>
           </div>

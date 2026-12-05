@@ -64,6 +64,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.success': 'Message sent successfully!',
     'contact.socialLinks': 'Social Links',
     'contact.findMe': 'Find me on these platforms or reach out directly.',
+    'contact.emailMe': 'Email me',
 
     // Developer info
     'developer.title': 'Full Stack Developer | Junior Game Developer',
@@ -159,6 +160,7 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.success': '¡Mensaje enviado exitosamente!',
     'contact.socialLinks': 'Redes Sociales',
     'contact.findMe': 'Encuéntrame en estas plataformas o contáctame directamente.',
+    'contact.emailMe': 'Escríbeme',
 
     // Developer info
     'developer.title': 'Desarrollador Full Stack | Desarrollador de Videojuegos Junior',

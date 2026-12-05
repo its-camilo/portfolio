@@ -5,13 +5,60 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { ProjectCard } from '@/components/portfolio/ProjectCard';
 import { ScrollIndicator } from '@/components/ui/ScrollIndicator';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { TechBadge } from '@/components/ui/TechBadge';
 import TextType from '@/components/ui/TextType/TextType';
+import RotatingText from '@/components/ui/RotatingText/RotatingText';
+import DecryptedText from '@/components/ui/DecryptedText/DecryptedText';
+import LogoLoop, { type LogoItem } from '@/components/ui/LogoLoop/LogoLoop';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ArrowRight, Github, Linkedin, FileText, ExternalLink, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import { useIsMobile } from '@/hooks/use-mobile';
+
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
+/**
+ * Fixed technology stack shown in the Logo Loop. Not derived from
+ * developerInfo.technologies, which omits Java and Python.
+ * invertOnDark: monochrome logos that would be invisible on the dark background.
+ */
+const TECH_STACK: { name: string; file: string; invertOnDark?: boolean }[] = [
+  { name: 'JavaScript', file: 'javascript/javascript-original.svg' },
+  { name: 'TypeScript', file: 'typescript/typescript-original.svg' },
+  { name: 'React', file: 'react/react-original.svg' },
+  { name: 'Angular', file: 'angular/angular-original.svg' },
+  { name: 'Next.js', file: 'nextjs/nextjs-original.svg', invertOnDark: true },
+  { name: 'Python', file: 'python/python-original.svg' },
+  { name: 'Java', file: 'java/java-original.svg' },
+  { name: 'C#', file: 'csharp/csharp-original.svg' },
+  { name: 'C++', file: 'cplusplus/cplusplus-original.svg' },
+  { name: 'Unity', file: 'unity/unity-original.svg' },
+  { name: 'Unreal Engine', file: 'unrealengine/unrealengine-original.svg', invertOnDark: true },
+  { name: 'Supabase', file: 'supabase/supabase-original.svg' },
+  { name: 'Git', file: 'git/git-original.svg' },
+  { name: 'GitHub', file: 'github/github-original.svg', invertOnDark: true },
+];
+
+const TECH_LOGOS: LogoItem[] = TECH_STACK.map(({ name, file, invertOnDark }) => ({
+  node: (
+    <img
+      src={`${DEVICON_BASE}/${file}`}
+      alt={name}
+      title={name}
+      loading="lazy"
+      className={invertOnDark ? 'h-7 w-auto dark:invert' : 'h-7 w-auto'}
+    />
+  ),
+  title: name,
+  ariaLabel: name,
+}));
+
+const HERO_ROLES = [
+  'Game Developer',
+  'Full-Stack Developer',
+  'Systems Engineering Student @ UNAL',
+  'Unity & Unreal',
+];
 
 /**
  * Homepage with Apple-inspired design - Hero, Technologies, Featured Projects
@@ -119,6 +166,25 @@ export default function Home() {
                 {t('developer.education.university')}<br />{t('developer.education.degree')}
               </motion.p>
 
+              {/* Rotating roles */}
+              <motion.div className="h-9 md:h-10 flex items-center justify-center text-lg md:text-xl font-semibold text-primary" initial={{
+              opacity: 0
+            }} animate={{
+              opacity: 1
+            }} transition={{
+              duration: 0.8,
+              delay: 0.45
+            }}>
+                <RotatingText
+                  texts={HERO_ROLES}
+                  rotationInterval={2600}
+                  staggerDuration={0.02}
+                  staggerFrom="last"
+                  mainClassName="overflow-hidden justify-center"
+                  splitLevelClassName="overflow-hidden"
+                />
+              </motion.div>
+
               {/* CTA Buttons - Apple Style */}
               <motion.div className="flex flex-wrap items-center justify-center gap-4 pt-4" initial={{
               opacity: 0,
@@ -145,6 +211,27 @@ export default function Home() {
                   <ArrowRight className="size-4" />
                 </Link>
               </motion.div>
+
+              {/* Tagline - plays once when it enters the viewport */}
+              <motion.p className="text-base md:text-lg font-normal text-muted-foreground max-w-2xl mx-auto text-balance" initial={{
+              opacity: 0
+            }} animate={{
+              opacity: 1
+            }} transition={{
+              duration: 0.8,
+              delay: 0.7
+            }}>
+                <DecryptedText
+                  text={developerInfo.heroIntroduction}
+                  animateOn="view"
+                  speed={45}
+                  maxIterations={12}
+                  sequential
+                  revealDirection="start"
+                  useOriginalCharsOnly
+                  characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+                />
+              </motion.p>
 
               {/* Social Links - Minimal Pills */}
               <motion.div className="flex flex-wrap items-center justify-center gap-3 pt-8" initial={{
@@ -274,22 +361,16 @@ export default function Home() {
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
-              <div className="flex flex-wrap justify-center gap-3">
-                {developerInfo.technologies.map((tech, index) => <motion.div key={tech} initial={{
-                opacity: 0,
-                scale: 0.9
-              }} whileInView={{
-                opacity: 1,
-                scale: 1
-              }} transition={{
-                duration: 0.4,
-                delay: index * 0.03
-              }} viewport={{
-                once: true
-              }}>
-                    <TechBadge name={t(tech)} size="md" />
-                  </motion.div>)}
-              </div>
+              <LogoLoop
+                logos={TECH_LOGOS}
+                speed={60}
+                direction="left"
+                logoHeight={28}
+                gap={56}
+                pauseOnHover
+                fadeOut
+                ariaLabel={t('home.technologies')}
+              />
             </ScrollReveal>
           </div>
         </section>

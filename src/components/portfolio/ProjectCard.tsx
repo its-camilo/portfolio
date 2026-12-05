@@ -5,6 +5,8 @@ import type { Project } from '@/types';
 import { cn } from '@/lib/utils';
 import { categoryLabels } from '@/data/projects';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useTheme } from 'next-themes';
+import SpotlightCard from '@/components/ui/SpotlightCard/SpotlightCard';
 interface ProjectCardProps {
   project: Project;
   aspectRatio?: 'portrait' | 'landscape' | 'square';
@@ -25,6 +27,7 @@ export function ProjectCard({
   const [isLoaded, setIsLoaded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const isMobile = useIsMobile();
+  const { resolvedTheme } = useTheme();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const ratio = aspectRatio || 'landscape';
@@ -67,6 +70,17 @@ export function ProjectCard({
     delay: index * 0.1
   }} className="group">
       <Link to={`/project/${project.slug}`} className="block relative overflow-hidden rounded-2xl bg-card shadow-md hover:shadow-xl transition-all duration-500" onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+<SpotlightCard
+    theme={resolvedTheme === 'light' ? 'light' : 'dark'}
+    spotlightColor="hsl(211 100% 50% / 0.2)"
+    spotlightSize={280}
+    className="!p-0 !rounded-2xl h-full [&>span:first-child]:!z-[3]"
+    style={{
+      '--spotlight-card-surface': 'var(--card)',
+      '--spotlight-card-shadow': 'none',
+      '--spotlight-card-border': 'transparent',
+    } as React.CSSProperties}
+  >
 {/* Image Container */}
           <motion.div className={cn('relative overflow-hidden', aspectRatioClasses[ratio])} whileHover={{
           scale: 1.02
@@ -218,6 +232,7 @@ export function ProjectCard({
           </h3>
           
         </motion.div>
+        </SpotlightCard>
       </Link>
     </motion.div>;
 }

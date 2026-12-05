@@ -1,7 +1,10 @@
-import { Github, Linkedin, ExternalLink, FileText, Gamepad2 } from 'lucide-react';
+import { Github, Linkedin, Mail, FileText, Gamepad2 } from 'lucide-react';
 import { developerInfo } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Link } from 'react-router-dom';
+import { useTheme } from 'next-themes';
+import GlassIcons, { type GlassIconsItem } from '@/components/ui/GlassIcons/GlassIcons';
+import { XIcon, X_PROFILE_URL } from '@/components/social/XIcon';
 
 /**
  * Apple-inspired minimal footer
@@ -11,22 +14,19 @@ export function Footer() {
   const {
     t
   } = useLanguage();
-  const socialLinks = [{
-    href: developerInfo.socialLinks.github,
-    icon: Github,
-    label: 'GitHub',
-    show: !!developerInfo.socialLinks.github
-  }, {
-    href: developerInfo.socialLinks.linkedin,
-    icon: Linkedin,
-    label: 'LinkedIn',
-    show: !!developerInfo.socialLinks.linkedin
-  }, {
-    href: developerInfo.socialLinks.itchio,
-    icon: Gamepad2,
-    label: 'Itch.io',
-    show: !!developerInfo.socialLinks.itchio
-  }];
+  const { resolvedTheme } = useTheme();
+  const socialItems: GlassIconsItem[] = [];
+  if (developerInfo.socialLinks.github) {
+    socialItems.push({ icon: <Github className="size-5" />, label: 'GitHub', href: developerInfo.socialLinks.github, target: '_blank', color: 'blue' });
+  }
+  if (developerInfo.socialLinks.linkedin) {
+    socialItems.push({ icon: <Linkedin className="size-5" />, label: 'LinkedIn', href: developerInfo.socialLinks.linkedin, target: '_blank', color: 'blue' });
+  }
+  socialItems.push({ icon: <XIcon className="size-5" />, label: 'X', href: X_PROFILE_URL, target: '_blank', color: 'blue' });
+  socialItems.push({ icon: <Mail className="size-5" />, label: t('contact.email'), href: `mailto:${developerInfo.email}`, color: 'blue' });
+  if (developerInfo.socialLinks.itchio) {
+    socialItems.push({ icon: <Gamepad2 className="size-5" />, label: 'Itch.io', href: developerInfo.socialLinks.itchio, target: '_blank', color: 'graphite' });
+  }
   const footerLinks = [{
     name: t('nav.portfolio'),
     path: '/portfolio'
@@ -69,11 +69,13 @@ export function Footer() {
             <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">
               {t('footer.connect')}
             </h4>
-            <div className="flex items-center gap-2">
-              {socialLinks.filter(link => link.show).map((link, index) => <a key={index} href={link.href} target="_blank" rel="noopener noreferrer" className="size-10 rounded-full flex items-center justify-center text-muted-foreground backdrop-blur-xl bg-white/10 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1),0_4px_16px_rgba(0,0,0,0.1)] hover:bg-white/15 hover:border-white/30 hover:text-primary hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_8px_24px_rgba(0,0,0,0.15)] transition-all duration-300" aria-label={link.label}>
-                  <link.icon className="size-4" />
-                </a>)}
-            </div>
+            <GlassIcons
+              items={socialItems}
+              labels="hover"
+              theme={resolvedTheme === 'light' ? 'light' : 'dark'}
+              size={44}
+              gap={12}
+            />
           </div>
         </div>
 
