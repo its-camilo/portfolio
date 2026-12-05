@@ -1,6 +1,6 @@
 # Developer Portfolio — Core & Code
 
-A high-performance, minimalist portfolio designed to showcase a multidisciplinary career spanning Web Development, Game Design, IoT, and Mobile Applications. Built with a focus on immersive interactions and seamless performance using React 18, TypeScript, and Tailwind CSS v4.
+A high-performance, minimalist portfolio designed to showcase a multidisciplinary career spanning Web Development, Video Games, IoT, Mobile Apps, AI & MCPs, and Corporate projects. Built with a focus on immersive interactions and seamless performance using React 18, TypeScript, and Tailwind CSS v4.
 
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -18,12 +18,12 @@ This portfolio serves as a centralized hub for my professional work across diver
 
 ## ✨ Key Features
 
-- **Multidisciplinary Showcase**: Specialized sections for **Web Development**, **Video Games**, **IoT**, and **Mobile Apps**.
+- **Multidisciplinary Showcase**: Category filters for **Web**, **Video Games**, **IoT**, **Mobile Apps**, **AI & MCPs**, and **Corporate** projects.
 - **Bilingual Experience**: Full English and Spanish localization handled via a custom Context API.
-- **Dynamic Masonry Layout**: A responsive grid that gracefully displays varying project previews (UI/UX shots, gameplay clips, hardware photos).
+- **Responsive Project Grid**: A CSS Grid layout (3 columns on desktop, 2 on tablet, 1 on mobile) of project cards.
 - **Advanced Animations**: Powered by `framer-motion` for meaningful transitions and page entry animations.
 - **Theme Perfection**: Native support for Dark/Light modes with system preference detection (`next-themes`).
-- **Performance Optimized**: Built on Vite 5 with Tailwind CSS v4 for near-instant load times.
+- **Performance Optimized**: Built on Vite 7 with Tailwind CSS v4 for near-instant load times.
 - **Form Integration**: Validated contact system using `react-hook-form` and `zod`.
 
 ---
