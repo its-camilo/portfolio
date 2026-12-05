@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { useIsMobile } from '@/hooks/use-mobile';
 import './ScrollStack.css';
 
 export interface ScrollStackItemProps {
@@ -53,11 +52,8 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   blurAmount: _blurAmount,
 }) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
 
   useLayoutEffect(() => {
-    if (isMobile) return;
-
     const container = scrollerRef.current;
     if (!container) return;
 
@@ -159,7 +155,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       scrollTarget.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, [isMobile, itemDistance, itemStackDistance, stackPosition, useWindowScroll, onStackComplete]);
+  }, [itemDistance, itemStackDistance, stackPosition, useWindowScroll, onStackComplete]);
 
   return (
     <div className={`scroll-stack-scroller ${className}`.trim()} ref={scrollerRef}>

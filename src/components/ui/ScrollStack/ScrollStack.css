@@ -24,7 +24,7 @@
   border-radius: 2.5rem;
   box-sizing: border-box;
   position: relative;
-  background: hsl(var(--card));
+  background: var(--card);
   color: var(--card-foreground);
   border: 1px solid hsl(var(--border) / 0.5);
   display: flex;
@@ -39,7 +39,7 @@
 /* GPU effects only on desktop */
 @media (min-width: 769px) {
   .scroll-stack-card {
-    background: hsl(var(--card) / 0.8);
+    background: color-mix(in srgb, var(--card) 80%, transparent);
     backdrop-filter: blur(25px) saturate(180%);
     -webkit-backdrop-filter: blur(25px) saturate(180%);
     box-shadow: 0 20px 50px -10px hsl(0 0% 0% / 0.15);
@@ -47,13 +47,13 @@
 }
 
 .dark .scroll-stack-card {
-  background: hsl(var(--card) / 0.9);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
   border: 1px solid hsl(var(--border) / 0.3);
 }
 
 @media (min-width: 769px) {
   .dark .scroll-stack-card {
-    background: hsl(var(--card) / 0.6);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
     box-shadow: 0 20px 60px -15px hsl(0 0% 0% / 0.5);
   }
 }
@@ -89,7 +89,7 @@
   height: 8rem;
 }
 
-/* Mobile: no stacking, simple vertical list */
+/* Mobile: same sticky stacking, with tighter padding for small screens */
 @media (max-width: 768px) {
   .scroll-stack-inner {
     padding: 2vh 0.5rem 1rem;
@@ -97,18 +97,9 @@
 
   .scroll-stack-card {
     padding: 1.5rem;
-    will-change: auto;
-    transform: none !important;
-    position: relative !important;
-    top: auto !important;
-    transition: none;
   }
 
   .scroll-stack-card h3 {
     font-size: 1.25rem;
-  }
-
-  .scroll-stack-end {
-    height: 0;
   }
 }
