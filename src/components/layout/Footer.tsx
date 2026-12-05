@@ -1,5 +1,5 @@
-import { Github, Linkedin, Mail, FileText, Gamepad2 } from 'lucide-react';
-import { developerInfo } from '@/data/developer';
+import { Github, Linkedin, Mail, FileText, Gamepad2, Smartphone } from 'lucide-react';
+import { developerInfo, getDeveloperTitle } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Link } from 'react-router-dom';
 import { useTheme } from 'next-themes';
@@ -12,7 +12,8 @@ import { XIcon, X_PROFILE_URL } from '@/components/social/XIcon';
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const {
-    t
+    t,
+    language
   } = useLanguage();
   const { resolvedTheme } = useTheme();
   const socialItems: GlassIconsItem[] = [];
@@ -26,6 +27,9 @@ export function Footer() {
   socialItems.push({ icon: <Mail className="size-5" />, label: t('contact.email'), href: `mailto:${developerInfo.email}`, color: 'blue' });
   if (developerInfo.socialLinks.itchio) {
     socialItems.push({ icon: <Gamepad2 className="size-5" />, label: 'Itch.io', href: developerInfo.socialLinks.itchio, target: '_blank', color: 'graphite' });
+  }
+  if (developerInfo.socialLinks.googlePlay) {
+    socialItems.push({ icon: <Smartphone className="size-5" />, label: 'Google Play', href: developerInfo.socialLinks.googlePlay, target: '_blank', color: 'graphite' });
   }
   const footerLinks = [{
     name: t('nav.portfolio'),
@@ -48,7 +52,7 @@ export function Footer() {
               <span className="text-primary"></span>
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              {t('developer.title')}
+              {getDeveloperTitle(language)}
             </p>
           </div>
 

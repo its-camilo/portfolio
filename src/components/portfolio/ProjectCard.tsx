@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import type { Project } from '@/types';
 import { cn } from '@/lib/utils';
-import { categoryLabels } from '@/data/projects';
+import { getLocalizedTitle } from '@/data/projects';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useTheme } from 'next-themes';
 import SpotlightCard from '@/components/ui/SpotlightCard/SpotlightCard';
@@ -28,6 +29,8 @@ export function ProjectCard({
   const [isHovered, setIsHovered] = useState(false);
   const isMobile = useIsMobile();
   const { resolvedTheme } = useTheme();
+  const { language, t } = useLanguage();
+  const localizedTitle = getLocalizedTitle(project, language);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const ratio = aspectRatio || 'landscape';
@@ -138,7 +141,7 @@ export function ProjectCard({
               <motion.img 
                 key={currentImage} 
                 src={currentImage} 
-                alt={project.title} 
+                alt={localizedTitle} 
                 className={cn(
                   'absolute inset-0 w-full h-full object-contain z-10',
                   isLoaded ? 'opacity-100' : 'opacity-0'
@@ -178,7 +181,7 @@ export function ProjectCard({
                   border: '0.5px solid rgba(255,255,255,0.18)'
                 }}
               >
-                {categoryLabels[project.category]}
+                {t('category.' + project.category)}
               </span>
             </motion.div>}
 
@@ -228,7 +231,7 @@ export function ProjectCard({
         duration: 0.3
       }}>
           <h3 className="text-foreground font-medium tracking-wide group-hover:text-primary transition-colors duration-300">
-            {project.title}
+            {localizedTitle}
           </h3>
           
         </motion.div>

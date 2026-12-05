@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { developerInfo } from '@/data/developer';
+import { developerInfo, getDeveloperBiography, getDeveloperTitle } from '@/data/developer';
 import { getFeaturedProjects } from '@/data/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ProjectCard } from '@/components/portfolio/ProjectCard';
@@ -65,12 +65,13 @@ const HERO_ROLES = [
  */
 export default function Home() {
   const {
-    t
+    t,
+    language
   } = useLanguage();
   const featuredProjects = getFeaturedProjects();
   const isMobile = useIsMobile();
   return <>
-      <SEOHead title={t('nav.home')} description={`${developerInfo.name} - ${developerInfo.title}. ${developerInfo.biography.split('\n\n')[0]}`} />
+      <SEOHead title={t('seo.home.title')} description={t('seo.home.description')} />
       
       <div className="min-h-screen relative">
         {/* Hero Section - Apple Style */}
@@ -128,7 +129,7 @@ export default function Home() {
               border: '1px solid rgba(255, 255, 255, 0.18)'
             }}>
                 
-                <span className="text-sm font-medium text-foreground">{t('developer.title')}</span>
+                <span className="text-sm font-medium text-foreground">{getDeveloperTitle(language)}</span>
               </motion.div>
 
               {/* Main Title */}
@@ -163,7 +164,20 @@ export default function Home() {
               duration: 0.8,
               delay: 0.4
             }}>
-                {t('developer.education.university')}<br />{t('developer.education.degree')}
+                {t('developer.education.university')}<br />{t('developer.education.degree')} · {t('developer.education.semester')}
+              </motion.p>
+
+              {/* Availability for internships */}
+              <motion.p className="inline-flex items-center justify-center gap-2 text-sm font-medium text-primary" initial={{
+              opacity: 0
+            }} animate={{
+              opacity: 1
+            }} transition={{
+              duration: 0.8,
+              delay: 0.35
+            }}>
+                <span className="size-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
+                {t('home.availability')}
               </motion.p>
 
               {/* Rotating roles */}
@@ -288,7 +302,7 @@ export default function Home() {
                   {t('home.aboutMe')}
                 </h2>
                 <p className="text-lg md:text-xl font-normal leading-relaxed text-muted-foreground text-balance">
-                  {t('developer.biography').split('\n\n')[0]}
+                  {getDeveloperBiography(language)[0]}
                 </p>
                 <Link to="/about" className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors group">
                   <span>{t('home.learnMore')}</span>
@@ -341,6 +355,18 @@ export default function Home() {
                     <h3 className="text-2xl font-semibold">{t('experience.junior.title')}</h3>
                     <p className="text-muted-foreground leading-relaxed">
                       {t('experience.junior.desc')}
+                    </p>
+                  </div>
+                </ScrollStackItem>
+                <ScrollStackItem>
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-2 text-primary font-medium">
+                      <Briefcase className="size-4" />
+                      <span className="text-sm opacity-80">{t('experience.team.date')}</span>
+                    </div>
+                    <h3 className="text-2xl font-semibold">{t('experience.team.title')}</h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {t('experience.team.desc')}
                     </p>
                   </div>
                 </ScrollStackItem>

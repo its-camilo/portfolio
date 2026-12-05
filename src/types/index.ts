@@ -44,14 +44,16 @@ export interface Project {
 
 export interface DeveloperInfo {
   name: string;
+  alternateName: string;
   title: string;
-  tagline?: string;
+  titleEs: string;
   heroIntroduction?: string;
   education: {
     university: string;
     degree: string;
   };
   biography: string;
+  biographyEs: string;
   skills: string[];
   technologies: string[];
   awards: string[];
@@ -66,7 +68,7 @@ export interface DeveloperInfo {
     itchio?: string;
   };
   cvUrl?: string;
-  portraitImage: string;
+  seoImage: string;
 }
 
 export interface ContactSubmission {

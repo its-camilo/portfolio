@@ -42,8 +42,8 @@ export default function Portfolio() {
   return (
     <>
       <SEOHead 
-        title={t('portfolio.subtitle')}
-        description="Browse my complete portfolio featuring video games, web applications, wellness apps, and IoT projects."
+        title={t('seo.portfolio.title')}
+        description={t('seo.portfolio.description')}
       />
       
       <div className="min-h-screen relative">

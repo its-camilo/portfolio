@@ -24,7 +24,6 @@ This portfolio serves as a centralized hub for my professional work across diver
 - **Advanced Animations**: Powered by `framer-motion` for meaningful transitions and page entry animations.
 - **Theme Perfection**: Native support for Dark/Light modes with system preference detection (`next-themes`).
 - **Performance Optimized**: Built on Vite 7 with Tailwind CSS v4 for near-instant load times.
-- **Form Integration**: Validated contact system using `react-hook-form` and `zod`.
 
 ---
 

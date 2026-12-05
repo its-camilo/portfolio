@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Github, Linkedin, FileText, Gamepad2, Link as LinkIcon, Smartphone } from 'lucide-react';
+import { Mail, MapPin, Github, Linkedin, FileText, Gamepad2, Link as LinkIcon, Smartphone, ExternalLink } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { developerInfo } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -37,6 +37,9 @@ export default function Contact() {
   if (developerInfo.socialLinks.googlePlay) {
     socialItems.push({ icon: <Smartphone className="size-6" />, label: 'Google Play', href: developerInfo.socialLinks.googlePlay, target: '_blank', color: 'graphite' });
   }
+  if (developerInfo.socialLinks.metaStore) {
+    socialItems.push({ icon: <ExternalLink className="size-6" />, label: 'Meta Store', href: developerInfo.socialLinks.metaStore, target: '_blank', color: 'graphite' });
+  }
   if (developerInfo.cvUrl) {
     socialItems.push({ icon: <FileText className="size-6" />, label: t('about.viewCV'), href: developerInfo.cvUrl, target: '_blank', color: 'graphite' });
   }
@@ -44,8 +47,8 @@ export default function Contact() {
   return (
     <>
       <SEOHead
-        title={t('contact.title')}
-        description={`Get in touch with ${developerInfo.name} for collaboration opportunities and project inquiries.`}
+        title={t('seo.contact.title')}
+        description={t('seo.contact.description')}
       />
       
       <div className="min-h-screen relative">

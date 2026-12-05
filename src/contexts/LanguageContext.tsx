@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 export type Language = 'en' | 'es';
 
@@ -67,8 +67,6 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.emailMe': 'Email me',
 
     // Developer info
-    'developer.title': 'Full Stack Developer | Junior Game Developer',
-    'developer.biography': 'My name is Camilo. I have experience programming video game mechanics and systems, as well as developing full-stack web applications. I am proficient in using various design patterns, such as the singleton pattern and object-oriented programming.\n\nI am passionate about creating interactive experiences that engage users, whether through immersive video games or intuitive web applications. My background in computer science gives me a solid foundation in algorithms, data structures, and software architecture.',
     'developer.skills.gameDev': 'Game Development',
     'developer.skills.vrDev': 'VR Development',
     'developer.skills.webDev': 'Web Development',
@@ -82,9 +80,7 @@ const translations: Record<Language, Record<string, string>> = {
     'experience.intern.title': 'Intern',
     'experience.intern.date': 'Jul. 2024 - Jan. 2026',
     'experience.intern.desc': 'Comprehensive academic linkage with the Department of Systems and Industrial Engineering, focused on teaching support and educational technological development.',
-    'experience.junior.title': 'Junior Software Engineer',
     'experience.junior.date': 'Feb. 2026 - Present',
-    'experience.junior.desc': 'Junior Web Developer – Informatics Unit (FCE). Development and maintenance of internal web applications to optimize administrative and academic processes of the Faculty of Economic Sciences.',
 
     // Common
     'common.repo': 'Repo',
@@ -104,6 +100,47 @@ const translations: Record<Language, Record<string, string>> = {
     'VR Development': 'VR Development',
     'Game Development': 'Game Development',
     'Finalista de la Hackathon de Innovación en Sistemas de Alerta Temprana Comunitarios de Bajo Costo': 'Finalist of the Hackathon for Innovation in Low-Cost Community Early Warning Systems',
+
+    // Developer extra
+    'developer.education.semester': '8th semester',
+    'developer.skills.java': 'Java',
+    'developer.skills.python': 'Python',
+    'developer.skills.aiMcps': 'AI & MCPs',
+
+    // Experience (current role and team)
+    'experience.junior.title': 'Software Engineer at UIFCE',
+    'experience.junior.desc': 'Software Engineer at UIFCE (Informatics Unit, Faculty of Economic Sciences). Development and maintenance of internal web applications to optimize administrative and academic processes of the faculty.',
+    'experience.team.title': 'GSSC x COLOMBIA 2027 team',
+    'experience.team.date': 'Final in Seoul, May 2027',
+    'experience.team.desc': 'Built the UNAL Intelligent Assistant together with Yony Chaparro as part of the GSSC x COLOMBIA 2027 team.',
+
+    // Hero availability
+    'home.availability': 'Open to internships 2027-1',
+
+    // Project detail
+    'project.viewLive': 'View site',
+
+    // Accessibility labels
+    'nav.openMenu': 'Open menu',
+    'theme.switchToLight': 'Switch to light mode',
+    'theme.switchToDark': 'Switch to dark mode',
+
+    // 404
+    'notFound.title': 'Page Not Found',
+    'notFound.text': "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
+    'notFound.button': 'Return to Home',
+
+    // SEO per route
+    'seo.home.title': 'Camilo Lagos — Full-Stack & Game Developer',
+    'seo.home.description': 'Camilo Lagos, Full Stack Developer and Junior Game Developer. Systems Engineering student at UNAL and Software Engineer at UIFCE. Open to internships 2027-1.',
+    'seo.portfolio.title': 'Projects: games, web and AI — Camilo Lagos',
+    'seo.portfolio.description': 'Projects by Camilo Lagos: video games in Unity and Unreal, web applications with React and Next.js, and AI and MCP tools. Live demos and repositories when available.',
+    'seo.about.title': 'About — Camilo Lagos, Systems Engineering at UNAL',
+    'seo.about.description': 'Education, current role, skills and experience of Camilo Lagos: Systems and Computer Engineering at UNAL, Software Engineer at UIFCE and the GSSC x COLOMBIA 2027 team.',
+    'seo.contact.title': 'Contact for internships and projects — Camilo Lagos',
+    'seo.contact.description': 'Get in touch with Camilo Lagos by email, GitHub, LinkedIn or X for internship opportunities, collaborations and game or web development projects.',
+    'seo.notFound.title': 'Page not found — Camilo Lagos',
+    'seo.notFound.description': 'The page you are looking for does not exist. Return to the homepage to keep browsing the portfolio.',
   },
   es: {
     // Navigation
@@ -163,8 +200,6 @@ const translations: Record<Language, Record<string, string>> = {
     'contact.emailMe': 'Escríbeme',
 
     // Developer info
-    'developer.title': 'Desarrollador Full Stack | Desarrollador de Videojuegos Junior',
-    'developer.biography': 'Mi nombre es Camilo. Tengo experiencia programando mecánicas y sistemas de videojuegos, así como desarrollando aplicaciones web full-stack. Soy competente en el uso de varios patrones de diseño, como el patrón singleton y programación orientada a objetos.\n\nMe apasiona crear experiencias interactivas que involucren a los usuarios, ya sea a través de videojuegos inmersivos o aplicaciones web intuitivas. Mi formación en ciencias de la computación me da una base sólida en algoritmos, estructuras de datos y arquitectura de software.',
     'developer.skills.gameDev': 'Desarrollo de Videojuegos',
     'developer.skills.vrDev': 'Desarrollo VR',
     'developer.skills.webDev': 'Desarrollo Web',
@@ -178,9 +213,7 @@ const translations: Record<Language, Record<string, string>> = {
     'experience.intern.title': 'Becario',
     'experience.intern.date': 'jul. 2024 - ene. 2026',
     'experience.intern.desc': 'Vinculación académica integral con el Departamento de Ingeniería de Sistemas e Industrial, enfocada en el apoyo a la docencia y el desarrollo tecnológico educativo.',
-    'experience.junior.title': 'Ingeniero de software junior',
     'experience.junior.date': 'feb. 2026 - actualidad',
-    'experience.junior.desc': 'Desarrollador Junior Web – Unidad de Informática (FCE) Desarrollo y mantenimiento de aplicativos web internos para optimizar procesos administrativos y académicos de la Facultad de Ciencias Económicas.',
 
     // Common
     'common.repo': 'Repo',
@@ -200,6 +233,47 @@ const translations: Record<Language, Record<string, string>> = {
     'VR Development': 'Desarrollo VR',
     'Game Development': 'Desarrollo de Videojuegos',
     'Finalista de la Hackathon de Innovación en Sistemas de Alerta Temprana Comunitarios de Bajo Costo': 'Finalista de la Hackathon de Innovación en Sistemas de Alerta Temprana Comunitarios de Bajo Costo',
+
+    // Developer extra
+    'developer.education.semester': '8.º semestre',
+    'developer.skills.java': 'Java',
+    'developer.skills.python': 'Python',
+    'developer.skills.aiMcps': 'IA y MCPs',
+
+    // Experiencia (cargo actual y equipo)
+    'experience.junior.title': 'Ingeniero de software en la UIFCE',
+    'experience.junior.desc': 'Ingeniero de software en la UIFCE (Unidad de Informática, Facultad de Ciencias Económicas). Desarrollo y mantenimiento de aplicativos web internos para optimizar procesos administrativos y académicos de la facultad.',
+    'experience.team.title': 'Equipo GSSC x COLOMBIA 2027',
+    'experience.team.date': 'Final en Seúl, mayo 2027',
+    'experience.team.desc': 'Desarrollo del Asistente Inteligente UNAL junto con Yony Chaparro, dentro del equipo GSSC x COLOMBIA 2027.',
+
+    // Disponibilidad en el hero
+    'home.availability': 'Buscando prácticas 2027-1',
+
+    // Detalle de proyecto
+    'project.viewLive': 'Ver sitio',
+
+    // Etiquetas de accesibilidad
+    'nav.openMenu': 'Abrir menú',
+    'theme.switchToLight': 'Cambiar a modo claro',
+    'theme.switchToDark': 'Cambiar a modo oscuro',
+
+    // 404
+    'notFound.title': 'Página no encontrada',
+    'notFound.text': 'La página que buscas no existe o fue movida. Te llevamos de vuelta al inicio.',
+    'notFound.button': 'Volver al inicio',
+
+    // SEO por ruta
+    'seo.home.title': 'Camilo Lagos — Desarrollador Full Stack y de Videojuegos',
+    'seo.home.description': 'Camilo Lagos, Desarrollador Full Stack y de Videojuegos Junior. Ingeniería de Sistemas en la UNAL e ingeniero de software en la UIFCE. Buscando prácticas 2027-1.',
+    'seo.portfolio.title': 'Proyectos: videojuegos, web e IA — Camilo Lagos',
+    'seo.portfolio.description': 'Proyectos de Camilo Lagos: videojuegos en Unity y Unreal, aplicaciones web con React y Next.js, y herramientas de IA y MCP. Demos en vivo y repositorios cuando están disponibles.',
+    'seo.about.title': 'Sobre mí — Camilo Lagos, Ingeniería de Sistemas en la UNAL',
+    'seo.about.description': 'Formación, rol actual, habilidades y experiencia de Camilo Lagos: Ingeniería de Sistemas y Computación en la UNAL, ingeniero de software en la UIFCE y equipo GSSC x COLOMBIA 2027.',
+    'seo.contact.title': 'Contacto para prácticas y proyectos — Camilo Lagos',
+    'seo.contact.description': 'Contacta a Camilo Lagos por correo, GitHub, LinkedIn o X para prácticas, colaboraciones y proyectos de desarrollo de videojuegos o web.',
+    'seo.notFound.title': 'Página no encontrada — Camilo Lagos',
+    'seo.notFound.description': 'La página que buscas no existe. Vuelve al inicio para seguir explorando el portafolio.',
   }
 };
 
@@ -207,6 +281,11 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>('es');
+
+  // Keep <html lang> in sync with the active language (S4).
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const t = useCallback((key: string): string => {
     return translations[language][key] || key;

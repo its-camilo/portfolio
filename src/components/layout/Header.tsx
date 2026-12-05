@@ -52,7 +52,7 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
+          <Link to="/" aria-label={t('nav.home')} className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground hover:text-primary transition-colors duration-300">
             
           </Link>
 
@@ -93,7 +93,7 @@ export function Header() {
                 WebkitBackdropFilter: isMobile ? 'blur(10px) saturate(150%)' : 'blur(40px) saturate(180%)',
                 boxShadow: '0 0.5px 0 0 rgba(255,255,255,0.15) inset, 0 4px 16px rgba(0,0,0,0.15)',
                 border: '0.5px solid rgba(255,255,255,0.18)'
-              }} aria-label="Open menu">
+              }} aria-label={t('nav.openMenu')}>
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>

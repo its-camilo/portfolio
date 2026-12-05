@@ -3,6 +3,7 @@ import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 /**
  * Theme toggle button for switching between light/dark modes
@@ -10,6 +11,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
  */
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+  const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const isMobile = useIsMobile();
 
@@ -45,7 +47,7 @@ export function ThemeToggle() {
         border: '0.5px solid rgba(255,255,255,0.18)'
       }}
       onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={theme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')}
     >
       <Sun className="size-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
       <Moon className="absolute size-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

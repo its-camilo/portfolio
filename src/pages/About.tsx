@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, ExternalLink, FileText } from 'lucide-react';
-import { developerInfo } from '@/data/developer';
+import { developerInfo, getDeveloperBiography, getDeveloperTitle } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TechBadge } from '@/components/ui/TechBadge';
 import TextType from '@/components/ui/TextType/TextType';
@@ -11,14 +11,13 @@ import { SEOHead } from '@/components/seo/SEOHead';
  * About page with developer biography and skills
  */
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <>
       <SEOHead
-        title={t('about.title')}
-        description={`Learn about ${developerInfo.name}, ${developerInfo.title}. ${developerInfo.biography.split('\n\n')[0]}`}
-        image={developerInfo.portraitImage}
+        title={t('seo.about.title')}
+        description={t('seo.about.description')}
       />
       
       <div className="min-h-screen relative">
@@ -42,7 +41,7 @@ export default function About() {
                 />
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground font-light tracking-wide">
-                {t('developer.title')}
+                {getDeveloperTitle(language)}
               </p>
             </motion.div>
           </div>
@@ -65,7 +64,7 @@ export default function About() {
                     {developerInfo.name}
                   </h2>
                   <p className="text-lg text-muted-foreground font-light tracking-wide">
-                    {t('developer.title')}
+                    {getDeveloperTitle(language)}
                   </p>
                 </div>
 
@@ -73,7 +72,7 @@ export default function About() {
 
                 {/* Biography */}
                 <div className="space-y-4">
-                  {t('developer.biography').split('\n\n').map((paragraph, index) => (
+                  {getDeveloperBiography(language).map((paragraph, index) => (
                     <p
                       key={index}
                       className="text-base md:text-lg font-light leading-relaxed text-muted-foreground"
@@ -89,7 +88,7 @@ export default function About() {
                 <div className="space-y-4">
                   <h3 className="text-lg font-light tracking-wide">{t('about.skills')}</h3>
                   <div className="flex flex-wrap gap-2">
-                    {['developer.skills.gameDev', 'developer.skills.vrDev', 'developer.skills.webDev', 'developer.skills.designPatterns', 'developer.skills.oop', 'developer.skills.fullstack'].map((skillKey) => (
+                    {['developer.skills.gameDev', 'developer.skills.vrDev', 'developer.skills.webDev', 'developer.skills.designPatterns', 'developer.skills.oop', 'developer.skills.fullstack', 'developer.skills.java', 'developer.skills.python', 'developer.skills.aiMcps'].map((skillKey) => (
                       <TechBadge key={skillKey} name={t(skillKey)} variant="outline" size="sm" />
                     ))}
                   </div>
@@ -120,7 +119,7 @@ export default function About() {
                   <div className="text-sm font-light tracking-wide">
                     <span className="text-muted-foreground">{t('about.education')}: </span>
                     <span className="text-foreground">
-                      {t('developer.education.degree')}
+                      {t('developer.education.degree')} · {t('developer.education.semester')}
                     </span>
                   </div>
                   <div className="text-sm font-light tracking-wide">

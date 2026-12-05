@@ -191,7 +191,7 @@ export default function ProjectDetail() {
                   }}
                 >
                   <ExternalLink className="size-5" />
-                  Web
+                  {t('project.viewLive')}
                 </a>
               )}
               {project.videoUrl && (
