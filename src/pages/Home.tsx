@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { schedulePreloadHomeAssets } from '@/lib/preloadAssets';
 import { developerInfo, getDeveloperBiography, getDeveloperTitle } from '@/data/developer';
 import { getFeaturedProjects } from '@/data/projects';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -33,6 +35,10 @@ export default function Home() {
   } = useLanguage();
   const featuredProjects = getFeaturedProjects();
   const isMobile = useIsMobile();
+
+  // Warm the cache for project images, tech logos and video metadata once per mount.
+  useEffect(() => schedulePreloadHomeAssets(), []);
+
   return <>
       <SEOHead title={t('seo.home.title')} description={t('seo.home.description')} />
       

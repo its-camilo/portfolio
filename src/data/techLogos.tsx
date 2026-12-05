@@ -88,3 +88,9 @@ export const logoForTech = (name: string): TechLogo | undefined => {
 export const TECH_LOGOS: LogoItem[] = TECH_STACK.map((name) => logoForTech(name)).filter(
   (logo): logo is TechLogo => logo !== undefined
 );
+
+/** Absolute devicon URLs of the logos in TECH_LOGOS, in the same order (used for preloading). */
+export const TECH_LOGO_URLS: string[] = TECH_STACK.flatMap((name) => {
+  const entry = TECH_LOGO_MAP[name];
+  return entry ? [`${DEVICON_BASE}/${entry.file}`] : [];
+});
