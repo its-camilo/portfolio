@@ -30,7 +30,7 @@ export function Layout({ children }: LayoutProps) {
         <div className="absolute inset-0 bg-mesh" />
       </div>
       
-      <div className="fixed inset-0 pointer-events-none z-[-1] opacity-40">
+      <div className="fixed inset-0 pointer-events-none z-[-1] opacity-40" data-glisse-backdrop>
         <Aurora
           colorStops={["#7cff67", "#B19EEF", "#5227FF"]}
           blend={0.5}
