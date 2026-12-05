@@ -111,9 +111,6 @@ const translations: Record<Language, Record<string, string>> = {
     'experience.junior.title': 'Software Engineer at UIFCE',
     'experience.junior.desc': 'Software Engineer at UIFCE (Informatics Unit, Faculty of Economic Sciences). Development and maintenance of internal web applications to optimize administrative and academic processes of the faculty.',
 
-    // Hero availability
-    'home.availability': 'Open to internships 2027-1',
-
     // Project detail
     'project.viewLive': 'View site',
 
@@ -240,9 +237,6 @@ const translations: Record<Language, Record<string, string>> = {
     // Experiencia (cargo actual y equipo)
     'experience.junior.title': 'Ingeniero de software en la UIFCE',
     'experience.junior.desc': 'Ingeniero de software en la UIFCE (Unidad de Informática, Facultad de Ciencias Económicas). Desarrollo y mantenimiento de aplicativos web internos para optimizar procesos administrativos y académicos de la facultad.',
-
-    // Disponibilidad en el hero
-    'home.availability': 'Buscando prácticas 2027-1',
 
     // Detalle de proyecto
     'project.viewLive': 'Ver sitio',

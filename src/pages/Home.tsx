@@ -19,7 +19,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 const HERO_ROLES = [
   'Game Developer',
   'Full-Stack Developer',
-  'Systems Engineering Student @ UNAL',
+  'Systems Engineering Student',
   'Unity & Unreal',
 ];
 
@@ -130,19 +130,6 @@ export default function Home() {
                 {t('developer.education.university')}<br />{t('developer.education.degree')} · {t('developer.education.semester')}
               </motion.p>
 
-              {/* Availability for internships */}
-              <motion.p className="inline-flex items-center justify-center gap-2 text-sm font-medium text-primary" initial={{
-              opacity: 0
-            }} animate={{
-              opacity: 1
-            }} transition={{
-              duration: 0.8,
-              delay: 0.35
-            }}>
-                <span className="size-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-                {t('home.availability')}
-              </motion.p>
-
               {/* Rotating roles */}
               <motion.div className="h-9 md:h-10 flex items-center justify-center text-[1.2375rem] md:text-[1.375rem] font-semibold text-primary" initial={{
               opacity: 0
@@ -157,7 +144,7 @@ export default function Home() {
                   rotationInterval={2600}
                   staggerDuration={0.02}
                   staggerFrom="last"
-                  mainClassName="overflow-hidden justify-center"
+                  mainClassName="overflow-hidden justify-center w-full text-center"
                   splitLevelClassName="overflow-hidden"
                 />
               </motion.div>
