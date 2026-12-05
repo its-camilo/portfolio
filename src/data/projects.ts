@@ -67,9 +67,13 @@ import galileoLive6 from '@/assets/galileo-live-6.webp';
 
 
 
-// Generic gray placeholder from public/. No real screenshot of the Observatorio exists yet.
+// Observatorio de Empleo FCE: 1 = captura real de la app en vivo (pantalla de
+// ingreso, la app exige cuenta @unal.edu.co, por eso no hay capturas del
+// dashboard); 2-3 = portadas con el logo UNAL y los datos reales del proyecto.
 // BASE_URL is needed because vite.config sets base to "/portfolio/".
-const observatorioPlaceholder = `${import.meta.env.BASE_URL}placeholder.svg`;
+const observatorio1 = `${import.meta.env.BASE_URL}projects/observatorio-empleo-fce-1.png`;
+const observatorio2 = `${import.meta.env.BASE_URL}projects/observatorio-empleo-fce-2.png`;
+const observatorio3 = `${import.meta.env.BASE_URL}projects/observatorio-empleo-fce-3.png`;
 
 export const projects: Project[] = [
   {
@@ -80,7 +84,8 @@ export const projects: Project[] = [
     descriptionEs: 'Observatorio del mercado laboral de la Facultad de Ciencias Económicas (UIFCE) de la Universidad Nacional de Colombia. Recopila ofertas de empleo y prácticas de LinkedIn, Indeed y Computrabajo, además de cursos de Coursera, edX y Platzi. Detecta el software que pide cada oferta con un catálogo editable, clasifica las ofertas por carrera con reglas, elimina duplicados y entrega un conjunto de datos limpio para Power BI, con rankings por programa. Pensado para estudiantes de Administración de Empresas, Contaduría Pública y Economía, y en producción en la UIFCE con 2.853 ofertas válidas y 5.443 cursos. Lo desarrollé para la UIFCE.',
     technologies: ['Python', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'MCP', 'Power BI', 'GitHub Actions', 'Vercel', 'GitHub'],
     repoUrl: 'https://github.com/its-camilo/observatorio-empleo-fce',
-    coverImage: observatorioPlaceholder,
+    coverImage: observatorio2,
+    hoverImages: [observatorio2, observatorio1, observatorio3],
     slug: 'observatorio-empleo-fce',
     aspectRatio: 'landscape'
   },
