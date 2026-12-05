@@ -77,6 +77,7 @@ export function Footer() {
               items={socialItems}
               labels="hover"
               theme={resolvedTheme === 'light' ? 'light' : 'dark'}
+              plate="none"
               size={44}
               gap={12}
             />

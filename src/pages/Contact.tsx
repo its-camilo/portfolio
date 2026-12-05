@@ -164,6 +164,7 @@ export default function Contact() {
                     items={socialItems}
                     labels="always"
                     theme={glassTheme}
+                    plate="none"
                     gap={16}
                   />
                 </div>

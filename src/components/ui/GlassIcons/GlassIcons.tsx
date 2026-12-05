@@ -547,7 +547,7 @@ const GlassIcons = ({
   tint = '#dfdfdf',
   tintOpacity = 0.2,
   iconColor,
-  plate = 'tilt',
+  plate = 'none',
   tilt = 30,
   spread = 0.5,
   hover = 'press',

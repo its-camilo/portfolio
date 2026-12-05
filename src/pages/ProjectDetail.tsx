@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowLeft, PlayCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { SEOHead, summarize } from '@/components/seo/SEOHead';
-import { TechBadge } from '@/components/ui/TechBadge';
+import { logoForTech } from '@/data/techLogos';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getProjectBySlug, getLocalizedTitle, getLocalizedDescription } from '@/data/projects';
 import { useState, useEffect } from 'react';
@@ -150,10 +150,11 @@ export default function ProjectDetail() {
               <h2 className="text-lg font-light tracking-wide">
                 {t('about.technologies')}
               </h2>
-              <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <TechBadge key={tech} name={t(tech)} />
-                ))}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                {project.technologies.map((tech) => {
+                  const logo = logoForTech(tech);
+                  return logo ? <span key={tech} className="inline-flex">{logo.node}</span> : null;
+                })}
               </div>
             </div>
 

@@ -110,9 +110,6 @@ const translations: Record<Language, Record<string, string>> = {
     // Experience (current role and team)
     'experience.junior.title': 'Software Engineer at UIFCE',
     'experience.junior.desc': 'Software Engineer at UIFCE (Informatics Unit, Faculty of Economic Sciences). Development and maintenance of internal web applications to optimize administrative and academic processes of the faculty.',
-    'experience.team.title': 'GSSC x COLOMBIA 2027 team',
-    'experience.team.date': 'Final in Seoul, May 2027',
-    'experience.team.desc': 'Built the UNAL Intelligent Assistant together with Yony Chaparro as part of the GSSC x COLOMBIA 2027 team.',
 
     // Hero availability
     'home.availability': 'Open to internships 2027-1',
@@ -243,9 +240,6 @@ const translations: Record<Language, Record<string, string>> = {
     // Experiencia (cargo actual y equipo)
     'experience.junior.title': 'Ingeniero de software en la UIFCE',
     'experience.junior.desc': 'Ingeniero de software en la UIFCE (Unidad de Informática, Facultad de Ciencias Económicas). Desarrollo y mantenimiento de aplicativos web internos para optimizar procesos administrativos y académicos de la facultad.',
-    'experience.team.title': 'Equipo GSSC x COLOMBIA 2027',
-    'experience.team.date': 'Final en Seúl, mayo 2027',
-    'experience.team.desc': 'Desarrollo del Asistente Inteligente UNAL junto con Yony Chaparro, dentro del equipo GSSC x COLOMBIA 2027.',
 
     // Disponibilidad en el hero
     'home.availability': 'Buscando prácticas 2027-1',

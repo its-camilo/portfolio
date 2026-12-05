@@ -8,50 +8,13 @@ import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import TextType from '@/components/ui/TextType/TextType';
 import RotatingText from '@/components/ui/RotatingText/RotatingText';
 import DecryptedText from '@/components/ui/DecryptedText/DecryptedText';
-import LogoLoop, { type LogoItem } from '@/components/ui/LogoLoop/LogoLoop';
+import LogoLoop from '@/components/ui/LogoLoop/LogoLoop';
+import { TECH_LOGOS } from '@/data/techLogos';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { ArrowRight, Github, Linkedin, FileText, ExternalLink, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack/ScrollStack';
 import { useIsMobile } from '@/hooks/use-mobile';
-
-const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
-
-/**
- * Fixed technology stack shown in the Logo Loop. Not derived from
- * developerInfo.technologies, which omits Java and Python.
- * invertOnDark: monochrome logos that would be invisible on the dark background.
- */
-const TECH_STACK: { name: string; file: string; invertOnDark?: boolean }[] = [
-  { name: 'JavaScript', file: 'javascript/javascript-original.svg' },
-  { name: 'TypeScript', file: 'typescript/typescript-original.svg' },
-  { name: 'React', file: 'react/react-original.svg' },
-  { name: 'Angular', file: 'angular/angular-original.svg' },
-  { name: 'Next.js', file: 'nextjs/nextjs-original.svg', invertOnDark: true },
-  { name: 'Python', file: 'python/python-original.svg' },
-  { name: 'Java', file: 'java/java-original.svg' },
-  { name: 'C#', file: 'csharp/csharp-original.svg' },
-  { name: 'C++', file: 'cplusplus/cplusplus-original.svg' },
-  { name: 'Unity', file: 'unity/unity-original.svg' },
-  { name: 'Unreal Engine', file: 'unrealengine/unrealengine-original.svg', invertOnDark: true },
-  { name: 'Supabase', file: 'supabase/supabase-original.svg' },
-  { name: 'Git', file: 'git/git-original.svg' },
-  { name: 'GitHub', file: 'github/github-original.svg', invertOnDark: true },
-];
-
-const TECH_LOGOS: LogoItem[] = TECH_STACK.map(({ name, file, invertOnDark }) => ({
-  node: (
-    <img
-      src={`${DEVICON_BASE}/${file}`}
-      alt={name}
-      title={name}
-      loading="lazy"
-      className={invertOnDark ? 'h-7 w-auto dark:invert' : 'h-7 w-auto'}
-    />
-  ),
-  title: name,
-  ariaLabel: name,
-}));
 
 const HERO_ROLES = [
   'Game Developer',
@@ -181,7 +144,7 @@ export default function Home() {
               </motion.p>
 
               {/* Rotating roles */}
-              <motion.div className="h-9 md:h-10 flex items-center justify-center text-lg md:text-xl font-semibold text-primary" initial={{
+              <motion.div className="h-9 md:h-10 flex items-center justify-center text-[1.2375rem] md:text-[1.375rem] font-semibold text-primary" initial={{
               opacity: 0
             }} animate={{
               opacity: 1
@@ -238,8 +201,8 @@ export default function Home() {
                 <DecryptedText
                   text={developerInfo.heroIntroduction}
                   animateOn="view"
-                  speed={45}
-                  maxIterations={12}
+                  speed={20}
+                  maxIterations={8}
                   sequential
                   revealDirection="start"
                   useOriginalCharsOnly
@@ -355,18 +318,6 @@ export default function Home() {
                     <h3 className="text-2xl font-semibold">{t('experience.junior.title')}</h3>
                     <p className="text-muted-foreground leading-relaxed">
                       {t('experience.junior.desc')}
-                    </p>
-                  </div>
-                </ScrollStackItem>
-                <ScrollStackItem>
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2 text-primary font-medium">
-                      <Briefcase className="size-4" />
-                      <span className="text-sm opacity-80">{t('experience.team.date')}</span>
-                    </div>
-                    <h3 className="text-2xl font-semibold">{t('experience.team.title')}</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {t('experience.team.desc')}
                     </p>
                   </div>
                 </ScrollStackItem>

@@ -3,9 +3,16 @@ import { Github, Linkedin, ExternalLink, FileText } from 'lucide-react';
 import { developerInfo, getDeveloperBiography, getDeveloperTitle } from '@/data/developer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { TechBadge } from '@/components/ui/TechBadge';
+import LogoLoop from '@/components/ui/LogoLoop/LogoLoop';
+import { logoForTech, type TechLogo } from '@/data/techLogos';
 import TextType from '@/components/ui/TextType/TextType';
 import { Separator } from '@/components/ui/separator';
 import { SEOHead } from '@/components/seo/SEOHead';
+
+// Logos for the developer's technologies; names without a devicon logo are dropped.
+const aboutTechLogos = developerInfo.technologies
+  .map((tech) => logoForTech(tech))
+  .filter((logo): logo is TechLogo => logo !== undefined);
 
 /**
  * About page with developer biography and skills
@@ -97,11 +104,16 @@ export default function About() {
                 {/* Technologies */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-light tracking-wide">{t('about.technologies')}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {developerInfo.technologies.map((tech) => (
-                      <TechBadge key={tech} name={t(tech)} size="sm" />
-                    ))}
-                  </div>
+                  <LogoLoop
+                    logos={aboutTechLogos}
+                    speed={60}
+                    direction="left"
+                    logoHeight={28}
+                    gap={56}
+                    pauseOnHover
+                    fadeOut
+                    ariaLabel={t('about.technologies')}
+                  />
                 </div>
 
                 {/* Awards */}
