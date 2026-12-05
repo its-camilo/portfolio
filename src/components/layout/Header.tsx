@@ -57,7 +57,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label={t('footer.navigation')} className="hidden md:flex items-center gap-1">
             {navLinks.map((link, index) => <motion.div key={link.path} initial={{
             opacity: 0,
             y: -10

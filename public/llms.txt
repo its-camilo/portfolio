@@ -1,0 +1,33 @@
+# Camilo Lagos — Portfolio
+
+> Camilo Alejandro Lagos Malaver is a Systems and Computer Engineering student at Universidad Nacional de Colombia (8th semester). He is a Software Engineer at the Informatics Unit of the Faculty of Economic Sciences (UIFCE) and works as a Full Stack and Junior Game Developer. He is looking for internships for 2027-1.
+
+Base URL: https://its-camilo.github.io/portfolio/
+
+The site is a single-page app with hash routes (for example, `#/portfolio`). Content is available in Spanish (default) and English.
+
+## Pages
+
+- [Home](https://its-camilo.github.io/portfolio/#/): Introduction, current role, featured projects and availability for internships 2027-1.
+- [Projects](https://its-camilo.github.io/portfolio/#/portfolio): Full project list, filterable by category: video games, web, apps, IoT, AI & MCPs and corporate.
+- [About](https://its-camilo.github.io/portfolio/#/about): Education, skills, technologies and experience.
+- [Contact](https://its-camilo.github.io/portfolio/#/contact): Email, GitHub, LinkedIn, X, Itch.io and other profiles.
+
+## Projects
+
+- [Saber 11 + Machine Learning](https://its-camilo.github.io/portfolio/#/project/saber-11-machine-learning): Machine learning project that predicts Saber 11 results from 2025 data. A J48 classifier reaches 70.71% accuracy; K-means with k=4 is used for clustering. Presentation only.
+- [Asistente Inteligente UNAL](https://its-camilo.github.io/portfolio/#/project/auri): Retrieval-augmented assistant for Universidad Nacional de Colombia students, built together with Yony Chaparro. Previously named Auri.
+- [Galileo Live](https://its-camilo.github.io/portfolio/#/project/galileo-live): Voice-guided physics lab that runs on a phone, built during the Meta Global AI Developer Hackathon.
+- [Nexum](https://its-camilo.github.io/portfolio/#/project/nexum): Tool to build a university week from the course finder. The live demo requires sign-in.
+- [Agentic Nodes](https://its-camilo.github.io/portfolio/#/project/agentic-nodes): AI-powered supply chain simulation built at the Hack-Nation Global AI Hackathon, 4th edition.
+- [India Health Navigator](https://its-camilo.github.io/portfolio/#/project/india-health-navigator): Health intelligence project for India that maps medical facilities, built at the Hack-Nation Global AI Hackathon, 5th edition.
+- [CV AI Generator](https://its-camilo.github.io/portfolio/#/project/cv-ai-generator): AI CV generator adapted to each job offer, with PDF download in Spanish or English.
+- [Tejo Strike](https://its-camilo.github.io/portfolio/#/project/tejo-strike): VR game for Meta Quest.
+- [AnyLogic PLE MCP](https://its-camilo.github.io/portfolio/#/project/anylogicple-mcp): MCP server that generates AnyLogic PLE simulation models from natural-language prompts.
+- [Observatorio de Empleo FCE](https://its-camilo.github.io/portfolio/#/project/observatorio-empleo-fce): Job market observatory for the Faculty of Economic Sciences (UIFCE) at Universidad Nacional de Colombia.
+
+## Optional
+
+- [Health Scope](https://its-camilo.github.io/portfolio/#/project/health-scope): Health and wellness app with AI-powered analysis.
+- [The Great Fleece](https://its-camilo.github.io/portfolio/#/project/the-great-fleece): Stealth game made with Unity and C#.
+- [Mars Marine](https://its-camilo.github.io/portfolio/#/project/mars-marine): Survival game made with Unreal Engine.

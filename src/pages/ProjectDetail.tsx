@@ -2,7 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowLeft, PlayCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { SEOHead } from '@/components/seo/SEOHead';
+import { SEOHead, summarize } from '@/components/seo/SEOHead';
 import { TechBadge } from '@/components/ui/TechBadge';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getProjectBySlug, getLocalizedTitle, getLocalizedDescription } from '@/data/projects';
@@ -43,6 +43,8 @@ export default function ProjectDetail() {
   const title = getLocalizedTitle(project, language);
   const description = getLocalizedDescription(project, language);
   const categoryKey = `category.${project.category}` as const;
+  // Videos cannot be used as og:image; fall back to the brand card when there is no poster.
+  const seoImage = project.posterImage ?? (/\.(mov|mp4|webm|ogg)$/i.test(project.coverImage) ? undefined : project.coverImage);
 
 
   // Map aspectRatio to CSS class
@@ -61,10 +63,11 @@ export default function ProjectDetail() {
   return (
     <>
       <SEOHead
-        title={title}
-        description={description}
-        image={project.coverImage}
+        title={`${title} — Camilo Lagos`}
+        description={summarize(description)}
+        image={seoImage}
         type="article"
+        schemaType="CreativeWork"
       />
       
       <div className="min-h-screen pt-8">

@@ -1,14 +1,32 @@
+# Búsqueda y motores: permitido. Los bots de entrenamiento (GPTBot, ClaudeBot) no se mencionan
+# y quedan permitidos por defecto.
+User-agent: *
+Allow: /
+
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+# Bots de búsqueda de IA (aparecer en respuestas con enlace a la fuente)
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: *
+User-agent: PerplexityBot
 Allow: /
+
+# Fetchers disparados por un usuario
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+Sitemap: https://its-camilo.github.io/portfolio/sitemap.xml
